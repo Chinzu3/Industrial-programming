@@ -1,0 +1,65 @@
+///13///
+
+using namespace std;
+#include <iostream>
+#include <vector>
+
+unsigned long long countTilings(int n) {
+    if (n < 0) return 0;
+    if (n <= 1) return 1;
+
+    unsigned long long prev2 = 1;
+    unsigned long long prev1 = 1;
+    for (int i = 2; i <= n; ++i) {
+        unsigned long long cur = prev1 + prev2;
+        prev2 = prev1;
+        prev1 = cur;
+    }
+    return prev1;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    cout << countTilings(n) << endl;
+    return 0;
+}
+
+///39///
+
+using namespace std;
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+
+int longestPalindromeLength(const string& s) {
+    int n = s.size();
+    if (n == 0) return 0;
+
+    int best = 1;
+    for (int center = 0; center < n; ++center) {
+        int l = center, r = center;
+        while (l >= 0 && r < n && s[l] == s[r]) {
+            --l;
+            ++r;
+        }
+        best = max(best, r - l - 1);
+
+        l = center;
+        r = center + 1;
+        while (l >= 0 && r < n && s[l] == s[r]) {
+            --l;
+            ++r;
+        }
+        best = max(best, r - l - 1);
+    }
+    return best;
+}
+
+int main() {
+    string s;
+    cin >> s;
+    cout << longestPalindromeLength(s) << endl;
+    return 0;
+}
